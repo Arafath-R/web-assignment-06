@@ -69,7 +69,9 @@ const handlePetDetails = async (id) => {
 
 const handleSorting = async () => {
     const sorted = [...allPets].sort((a, b) => a.price - b.price);
-    displayPets(sorted);
+    setTimeout(() => {
+        displayPets(sorted);
+    }, 2000);
 }
 
 const displayCategory = (categories) => {
@@ -77,7 +79,7 @@ const displayCategory = (categories) => {
     categories.forEach(category => {
         const div = document.createElement('div')
         div.innerHTML = `
-        <button id="btn-${category.category}" onclick="handleCategoryByPet('${category.category}')" class="btn w-[312px] py-10 rounded-2xl"><img src="${category.category_icon}"><span class="text-xl pl-2"> ${category.category}</span></button>
+        <button id="btn-${category.category}" onclick="handleCategoryByPet('${category.category}')" class="btn lg:w-[312px] py-10 rounded-2xl"><img src="${category.category_icon}"><span class="text-xl pl-2 hidden lg:flex"> ${category.category}</span></button>
         `
         categoryContainer.appendChild(div)
     });
@@ -89,9 +91,9 @@ const displayPets = (pets) => {
     petsContainer.innerHTML = ''
     if (pets.length == 0) {
         petsContainer.innerHTML = `
-            <div class="bg-stone-100 text-center col-span-3 py-32 rounded-lg">
+            <div class="bg-stone-100 text-center col-span-3 py-32 rounded-lg px-5 space-y-5">
                     <img class="mx-auto" src="./images/error.webp" alt="">
-                    <h1 class="text-4xl font-bold">No Information Available</h1>
+                    <h1 class="text-2xl lg:text-4xl font-bold">No Information Available</h1>
                     <p class="text-gray-600">We are sorry. At this moment there is no bird available to us. When we get
                         any, you will find it
                         here. Stay Patient.</p>
@@ -158,7 +160,7 @@ const displayPetDetails = (pet_details) => {
     const petDetails = document.getElementById('pet_details')
     petDetails.showModal();
     petDetails.innerHTML = `
-    <div class="w-[700px] bg-white rounded-xl p-8">
+    <div class="lg:w-[700px] bg-white rounded-xl p-8">
                 <img class="w-full h-[370px] rounded-lg object-cover" src="${pet_details.image}"
                     alt="">
                 <h3 class="text-lg font-bold pt-5">${pet_details.pet_name}</h3>
@@ -201,7 +203,8 @@ const displayAdoptModal = (id) => {
     adopt_container.showModal();
     const adopt_btn = document.getElementById('adopt_container');
     adopt_btn.innerHTML = `
-    <div class="w-[500px] bg-white rounded-xl p-8 text-center">
+    <div class="lg:w-[500px] bg-white rounded-xl p-8 text-center">
+    <img class="mx-auto pb-5" src="https://img.icons8.com/?size=80&id=66571&format=png">
     <h1 class='text-5xl font-bold'>Congrates</h1>
     <p class="text-gray-700 text-xl py-5">Adoption Proces Is Start For Your Pet</p>
     <div id="stop_modal" class="text-5xl font-bold">3</div>
