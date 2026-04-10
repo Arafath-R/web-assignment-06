@@ -1,6 +1,19 @@
+let allPets = [];
+
 goToMainSection = () => {
     window.location.href = "#main-container"
 }
+
+const manageSpinner = (status) => {
+    if (status == true) {
+        document.getElementById('spinner').classList.remove('hidden')
+        document.getElementById('card-container').classList.add('hidden')
+    } else {
+        document.getElementById('spinner').classList.add('hidden')
+        document.getElementById('card-container').classList.remove('hidden')
+    }
+}
+
 const deactiveBtn = () => {
     const activeBtns = document.getElementsByClassName('active')
 
@@ -18,12 +31,19 @@ const handleCategory = async () => {
 }
 
 const handlePets = async () => {
+    manageSpinner(true);
     const res = await fetch("https://openapi.programming-hero.com/api/peddy/pets")
     const data = await res.json();
-    displayPets(data.pets)
+
+    allPets = data.pets;
+
+    setTimeout(() => {
+        displayPets(data.pets);
+    }, 2000);
 }
 
 const handleCategoryByPet = async (pet_name) => {
+    manageSpinner(true)
     const url = `https://openapi.programming-hero.com/api/peddy/category/${pet_name}`
     const res = await fetch(url)
     const data = await res.json();
@@ -33,7 +53,11 @@ const handleCategoryByPet = async (pet_name) => {
     const activeBtn = document.getElementById(`btn-${pet_name}`)
     activeBtn.classList.add('active')
 
-    displayPets(data.data)
+    allPets = data.data;
+
+    setTimeout(() => {
+        displayPets(data.data);
+    }, 2000);
 }
 
 const handlePetDetails = async (id) => {
@@ -43,6 +67,10 @@ const handlePetDetails = async (id) => {
     displayPetDetails(data.petData)
 }
 
+const handleSorting = async () => {
+    const sorted = [...allPets].sort((a, b) => a.price - b.price);
+    displayPets(sorted);
+}
 
 const displayCategory = (categories) => {
     const categoryContainer = document.getElementById('category-container')
@@ -56,6 +84,7 @@ const displayCategory = (categories) => {
 }
 
 const displayPets = (pets) => {
+
     const petsContainer = document.getElementById('pets-container')
     petsContainer.innerHTML = ''
     if (pets.length == 0) {
@@ -68,7 +97,9 @@ const displayPets = (pets) => {
                         here. Stay Patient.</p>
                 </div>
         `
-        return
+        manageSpinner(false);
+        return;
+
     }
     pets.forEach(pet => {
         const div = document.createElement('div')
@@ -92,21 +123,23 @@ const displayPets = (pets) => {
                                     class="w-4 h-4">Gender: ${pet.gender}</p>
                             <p class="flex gap-1 items-center pb-3 text-gray-500"><img
                                     src="https://img.icons8.com/?size=512w&id=85843&format=png" alt=""
-                                    class="w-4 h-4">Price: ${pet.price}$</p>
+                                    class="w-4 h-4">Price: ${pet.price == null ? `FREE` : `${pet.price}$`}</p>
 
                             <hr class="border-gray-200">
                             <div class="flex justify-between pt-4">
                                 <button onclick="displayThumbnail('${pet.image}')" class="btn border-[#0e7a811a]">
                                     <img class="w-5 h-5" src="https://img.icons8.com/?size=48&id=82788&format=png">
                                 </button>
-                                <button class="btn btn-default text-lg text-[#0E7A81] border-[#0e7a811a]">Adopt</button>
+                                <button onclick="displayAdoptModal('${pet.petId}')" id="btn-${pet.petId}" class="btn btn-default text-lg text-[#0E7A81] border-[#0e7a811a]">Adopt</button>
                                 <button onclick="handlePetDetails('${pet.petId}')" class="btn btn-default text-lg text-[#0E7A81] border-[#0e7a811a]">Details</button>
                             </div>
                         </div>
                     </div>
         `
         petsContainer.appendChild(div)
+
     });
+    manageSpinner(false);
 }
 
 const displayThumbnail = (img_src) => {
@@ -163,6 +196,33 @@ const displayPetDetails = (pet_details) => {
             </div>
     `
 }
+
+const displayAdoptModal = (id) => {
+    adopt_container.showModal();
+    const adopt_btn = document.getElementById('adopt_container');
+    adopt_btn.innerHTML = `
+    <div class="w-[500px] bg-white rounded-xl p-8 text-center">
+    <h1 class='text-5xl font-bold'>Congrates</h1>
+    <p class="text-gray-700 text-xl py-5">Adoption Proces Is Start For Your Pet</p>
+    <div id="stop_modal" class="text-5xl font-bold">3</div>
+    </div> 
+    `
+    let a = 3
+    const display = document.getElementById('stop_modal')
+    const timer = setInterval(() => {
+        --a;
+        if (a <= 1) {
+            clearInterval(timer)
+            adopt_btn.close()
+        }
+        display.innerText = a;
+    }, 1000)
+
+    const btnDisable = document.getElementById(`btn-${id}`)
+    btnDisable.classList.add('btn-disabled', 'text-gray-400')
+    btnDisable.innerText = 'Adopted'
+}
+
 
 handleCategory()
 handlePets()

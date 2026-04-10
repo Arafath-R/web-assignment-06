@@ -79,11 +79,11 @@
     <section id="btn-container" class="mb-10">
         <button onclick="goToMainSection()" class="btn">go to there</button>
     </section>
-
+    <button onclick="handleSorting()" class="btn">Sort</button>
     <section id="main-container" class="pb-24">
         <div id="category-container" class="flex justify-between">
         </div>
-        <div class="grid grid-cols-4 gap-5 pt-10">
+        <div id="card-container" class="grid grid-cols-4 gap-5 pt-10">
             <div class="col-span-3">
 
                 <div id="pets-container" class="grid grid-cols-3 gap-5">
@@ -97,12 +97,21 @@
         </div>
     </section>
 
-    <!-- Modal container -->
+    <!-- Modal container for details-->
     <section>
         <!-- Open the modal using ID.showModal() method -->
         <dialog id="pet_details" class="modal">
 
         </dialog>
+    </section>
+
+    <!-- Modal container for adopt -->
+    <section>
+        <dialog id="adopt_container" class="modal"></dialog>
+    </section>
+
+    <section id="spinner" class="text-center hidden">
+        <span class="loading loading-bars loading-xl"></span>
     </section>
 
     <script src="./scripts/index.js"></script>
