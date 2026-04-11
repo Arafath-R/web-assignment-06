@@ -9,8 +9,8 @@ const manageSpinner = (status) => {
         document.getElementById('spinner').classList.remove('hidden')
         document.getElementById('card-container').classList.add('hidden')
     } else {
-        document.getElementById('spinner').classList.add('hidden')
         document.getElementById('card-container').classList.remove('hidden')
+        document.getElementById('spinner').classList.add('hidden')
     }
 }
 
@@ -43,7 +43,6 @@ const handlePets = async () => {
 }
 
 const handleCategoryByPet = async (pet_name) => {
-    manageSpinner(true)
     const url = `https://openapi.programming-hero.com/api/peddy/category/${pet_name}`
     const res = await fetch(url)
     const data = await res.json();
@@ -55,9 +54,8 @@ const handleCategoryByPet = async (pet_name) => {
 
     allPets = data.data;
 
-    setTimeout(() => {
-        displayPets(data.data);
-    }, 2000);
+    displayPets(data.data);
+
 }
 
 const handlePetDetails = async (id) => {
@@ -68,10 +66,12 @@ const handlePetDetails = async (id) => {
 }
 
 const handleSorting = async () => {
+
     const sorted = [...allPets].sort((a, b) => a.price - b.price);
-    setTimeout(() => {
-        displayPets(sorted);
-    }, 2000);
+
+    displayPets(sorted);
+
+
 }
 
 const displayCategory = (categories) => {
@@ -86,7 +86,6 @@ const displayCategory = (categories) => {
 }
 
 const displayPets = (pets) => {
-
     const petsContainer = document.getElementById('pets-container')
     petsContainer.innerHTML = ''
     if (pets.length == 0) {
