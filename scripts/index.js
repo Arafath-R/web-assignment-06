@@ -79,7 +79,7 @@ const displayCategory = (categories) => {
     categories.forEach(category => {
         const div = document.createElement('div')
         div.innerHTML = `
-        <button id="btn-${category.category}" onclick="handleCategoryByPet('${category.category}')" class="btn lg:w-[312px] py-10 rounded-2xl"><img src="${category.category_icon}"><span class="text-xl pl-2 hidden lg:flex"> ${category.category}</span></button>
+        <button id="btn-${category.category}" onclick="handleCategoryByPet('${category.category}')" class="btn xl:w-[312px] py-10 rounded-2xl"><img src="${category.category_icon}"><span class="text-xl pl-2 hidden md:flex"> ${category.category}</span></button>
         `
         categoryContainer.appendChild(div)
     });
